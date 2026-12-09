@@ -686,33 +686,33 @@ function avSvg(w=240,mood=''){
   s+=`<g class='av-ear-l'><ellipse cx='91' cy='48' rx='8' ry='8.5' fill='${CM}'/><ellipse cx='92' cy='49' rx='4' ry='4.5' fill='${CS1}'/></g>`;
 
   /* Blockigt-rundat kapybarahuvud med sluttande panna ut mot nosen */
-  s+=`<path d='M82 73 Q82 47 108 43 Q130 41 145 55 Q159 67 156 82 Q153 96 132 98 Q105 100 87 91 Q80 84 82 73 Z' fill='${CF}'/>`;
+  s+=`<path d='M80 73 Q80 49 103 43 Q126 38 142 53 Q153 64 149 81 Q146 96 126 99 Q101 101 85 90 Q78 83 80 73 Z' fill='${CF}'/>`;
   /* Subtil skugga under hakan/käken */
-  s+=`<path d='M87 86 Q108 97 142 93 Q130 100 108 98 Q92 96 87 86 Z' fill='${CS1}' opacity='.82'/>`;
+  s+=`<path d='M85 86 Q105 98 136 93 Q125 100 105 98 Q91 96 85 86 Z' fill='${CS1}' opacity='.82'/>`;
 
   /* Karaktäristisk mörkbrun nosspets längst fram på mulen */
-  s+=`<path d='M138 64 Q157 64 157 79 Q156 91 141 92 Q133 88 133 78 Q133 67 138 64 Z' fill='${CM}'/>`;
-  s+=`<ellipse cx='144' cy='70' rx='8' ry='3.5' fill='${CMH}' opacity='.55'/>`;
+  s+=`<path d='M128 66 Q149 65 149 79 Q148 89 134 91 Q126 87 126 79 Q125 70 128 66 Z' fill='${CM}'/>`;
+  s+=`<ellipse cx='136' cy='71' rx='7' ry='3' fill='${CMH}' opacity='.55'/>`;
   /* Näsborrar upptill & vertikal linje ned till kapybara-munnen */
-  s+=`<ellipse cx='141' cy='72' rx='2.2' ry='1.7' fill='${EYE}'/>`;
-  s+=`<ellipse cx='152' cy='71' rx='2' ry='1.6' fill='${EYE}'/>`;
-  s+=`<path d='M147 76 V84 M141 85 Q144 88 147 84 Q150 88 153 85' stroke='${EYE}' stroke-width='2.1' fill='none' stroke-linecap='round'/>`;
-  if(happy)s+=`<path d='M144 87 Q147 93 150 87 Z' fill='#f47280'/>`;
+  s+=`<ellipse cx='132' cy='73' rx='1.8' ry='1.5' fill='${EYE}'/>`;
+  s+=`<ellipse cx='141' cy='72' rx='1.7' ry='1.4' fill='${EYE}'/>`;
+  s+=`<path d='M137 77 V84 M132 85 Q135 88 138 84 Q141 88 144 85' stroke='${EYE}' stroke-width='2.1' fill='none' stroke-linecap='round'/>`;
+  if(happy)s+=`<path d='M135 87 Q138 92 141 87 Z' fill='#f47280'/>`;
 
   /* Ögon placerade högre och längre bak (äkta kapybara-uttryck) */
   s+=happy
-   ?`<path d='M101 64 Q107 57 113 64' stroke='${EYE}' stroke-width='2.6' fill='none' stroke-linecap='round'/><path d='M127 62 Q132 56 137 62' stroke='${EYE}' stroke-width='2.4' fill='none' stroke-linecap='round'/>`
-   :`<g class='av-eye'><ellipse cx='107' cy='64' rx='5.4' ry='6.4' fill='${EYE}'/><circle cx='108.6' cy='61.8' r='2.1' fill='#fff'/><ellipse cx='132' cy='62' rx='4.6' ry='5.6' fill='${EYE}'/><circle cx='133.4' cy='60' r='1.8' fill='#fff'/></g>`;
-  s+=`<path d='M101 54 Q107 51 113 54' stroke='${CS2}' stroke-width='2' fill='none' stroke-linecap='round'/>`;
-  s+=`<path d='M127 53 Q132 50 137 53' stroke='${CS2}' stroke-width='1.8' fill='none' stroke-linecap='round'/>`;
+   ?`<path d='M97 64 Q103 57 109 64' stroke='${EYE}' stroke-width='2.6' fill='none' stroke-linecap='round'/><path d='M119 62 Q125 56 131 62' stroke='${EYE}' stroke-width='2.4' fill='none' stroke-linecap='round'/>`
+   :`<g class='av-eye'><ellipse cx='103' cy='64' rx='5.4' ry='6.4' fill='${EYE}'/><circle cx='104.6' cy='61.8' r='2.1' fill='#fff'/><ellipse cx='125' cy='62' rx='4.6' ry='5.6' fill='${EYE}'/><circle cx='126.4' cy='60' r='1.8' fill='#fff'/></g>`;
+  s+=`<path d='M97 54 Q103 51 109 54' stroke='${CS2}' stroke-width='2' fill='none' stroke-linecap='round'/>`;
+  s+=`<path d='M119 53 Q125 50 131 53' stroke='${CS2}' stroke-width='1.8' fill='none' stroke-linecap='round'/>`;
 
   /* Liten rosig kind under närmaste ögat */
-  s+=`<ellipse cx='100' cy='76' rx='6.2' ry='3.8' fill='#f59288' opacity='.72'/>`;
+  s+=`<ellipse cx='94' cy='77' rx='6.2' ry='3.8' fill='#f59288' opacity='.72'/>`;
 
   /* Mustasch, tomteskägg, solglasögon & hatt */
-  if(ac&&ac.id==='mustache')s+=drawMustache(147,81,0.78);
-  if(ac&&ac.id==='beard')s+=`<path d='M128 84 Q145 116 158 84 Q149 91 143 88 Q136 91 128 84 Z' fill='#fff' stroke='#cbd5e1' stroke-width='1.2'/><path d='M133 83 Q140 78 146 83 Q152 78 157 83 Q151 88 145 86 Q139 88 133 83 Z' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1'/>`;
-  s+=drawCapyAccFront(ac&&ac.id==='shades'?ac:null)+drawHat(ha,110,44,0);
+  if(ac&&ac.id==='mustache')s+=drawMustache(137,81,0.68);
+  if(ac&&ac.id==='beard')s+=`<path d='M120 84 Q136 108 150 84 Q142 91 136 88 Q128 91 120 84 Z' fill='#fff' stroke='#cbd5e1' stroke-width='1.2'/><path d='M133 83 Q140 78 146 83 Q152 78 157 83 Q151 88 145 86 Q139 88 133 83 Z' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1'/>`;
+  s+=drawCapyAccFront(ac&&ac.id==='shades'?ac:null)+drawHat(ha,108,43,0);
   s+=`</g>`;
  }
  return s+'</svg>'}
