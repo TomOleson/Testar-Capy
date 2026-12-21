@@ -15,10 +15,10 @@ if(!document.getElementById('ta-styles')){
 
 let taUid=0;
 function drawFluffyTail(id,rp,happy){
- const tp='M148 148 C176 158 208 148 219 124 C227 105 215 90 198 92 C184 94 179 109 172 121 C166 130 156 131 146 128 Z';
- const base=rp?'#d96236':'#9098a3',ring=rp?'#f4d6b0':'#333942',tip=rp?'#4a2318':'#333942',hi=rp?'#ec814e':'#b1b8c2',ed=rp?'#9c391b':'#555d69';
- const cid='cta'+id;
- return `<g class='${happy?'ta-tail-ok':'ta-tail'}'><defs><clipPath id='${cid}'><path d='${tp}'/></clipPath></defs><path d='${tp}' fill='${base}'/><g clip-path='url(#${cid})'><path d='M168 118 Q176 138 171 158' stroke='${ring}' stroke-width='9' fill='none' stroke-linecap='round'/><path d='M181 102 Q191 126 189 152' stroke='${ring}' stroke-width='9.5' fill='none' stroke-linecap='round'/><path d='M194 88 Q208 112 206 140' stroke='${ring}' stroke-width='9.5' fill='none' stroke-linecap='round'/><circle cx='212' cy='96' r='13.5' fill='${tip}'/><path d='M190 98 Q210 96 213 116' stroke='${hi}' stroke-width='2.6' fill='none' opacity='.42' stroke-linecap='round'/></g><path d='${tp}' fill='none' stroke='${ed}' stroke-width='1.8'/></g>`;
+ const tp='M148 150 C178 164 215 152 224 121 C231 97 215 80 196 86 C181 91 176 107 169 121 C163 130 154 131 146 128 Z';
+ const base=rp?'#ee7a44':'#aab3c2',ring=rp?'#fce2c2':'#505868',tip=rp?'#6b3824':'#505868',hi=rp?'#fba97e':'#cbd3e0',ed=rp?'#c85426':'#656e80';
+ const cid='ctat'+id;
+ return `<g class='${happy?'ta-tail-ok':'ta-tail'}'><defs><clipPath id='${cid}'><path d='${tp}'/></clipPath></defs><path d='${tp}' fill='${base}'/><g clip-path='url(#${cid})'><path d='M164 120 Q174 141 167 162' stroke='${ring}' stroke-width='9.5' fill='none' stroke-linecap='round'/><path d='M177 104 Q188 128 184 156' stroke='${ring}' stroke-width='10' fill='none' stroke-linecap='round'/><path d='M191 90 Q204 114 202 144' stroke='${ring}' stroke-width='9.5' fill='none' stroke-linecap='round'/><path d='M200 76 C220 74 238 92 234 116 C220 112 208 101 200 89 Z' fill='${tip}'/><path d='M185 100 Q206 90 217 109' stroke='${hi}' stroke-width='3' fill='none' opacity='.45' stroke-linecap='round'/></g><path d='${tp}' fill='none' stroke='${ed}' stroke-width='1.8'/></g>`;
 }
 
 function drawExtraAv(kind,w=240,mood=''){
@@ -35,17 +35,17 @@ function drawExtraAv(kind,w=240,mood=''){
  const happy=mood==='ok'||an==='jump'||an==='pet',think=mood==='bad',avo=ha&&ha.id==='avocado';
  const bg=w>=120,vb=bg?'-35 0 310 192':'0 0 240 192';
  const hasScarf=ac&&['scarf','blue_scarf','rainbow_scarf','royal_boa'].includes(ac.id);
- const cBodyPath='M85 96 C70 112 66 138 74 155 C82 166 102 168 120 168 C138 168 158 166 166 155 C174 138 170 112 155 96 Z';
- const headPath='M86 58 C86 44 102 42 120 42 C138 42 154 44 154 58 C162 66 170 74 166 84 C162 94 144 100 120 100 C96 100 78 94 74 84 C70 74 78 66 86 58 Z';
+ const cBodyPath='M84 99 C67 113 65 140 75 156 C85 168 103 169 120 169 C137 169 155 168 165 156 C175 140 173 113 156 99 Z';
+ const headPath='M78 72 C78 48 96 41 120 41 C144 41 162 48 162 72 C162 93 145 101 120 101 C95 101 78 93 78 72 Z';
 
- const F=rp?'#d96236':'#9098a3',SH=rp?'#ad4320':'#6b737f',DK=rp?'#4a2318':'#333942';
- const CR=rp?'#fff5e6':'#f4f6f8',CRS=rp?'#efd9be':'#dce1e8',EYE=rp?'#23130d':'#1d2026';
+ const F=rp?'#ee7a44':'#aab3c2',SH=rp?'#d4602e':'#848ea1',ED=rp?'#c85426':'#656e80';
+ const DK=rp?'#6b3824':'#505868',CR=rp?'#fff7ec':'#fffaf3',CRS=rp?'#edd7bf':'#e6dfd6',EYE=rp?'#26140e':'#1e222b';
 
  const sBack=typeof drawBackAcc==='function'?drawBackAcc(ac,'C'):(ac&&ac.id==='wing'?`<g class='av-wing'><path d='M82 110 Q32 70 46 118 Q32 142 78 134 Z' fill='${ac.col}' stroke='${ac.sh}' stroke-width='1.8' opacity='.9'/><path d='M158 110 Q208 70 194 118 Q208 142 162 134 Z' fill='${ac.col}' stroke='${ac.sh}' stroke-width='1.8' opacity='.85'/></g>`:'');
  const sSleeve=(x,y,sw,shh,ang)=>typeof drawSleevePatch==='function'?drawSleevePatch(sk,x,y,sw,shh,ang):'';
 
  let s=`<svg viewBox='${vb}' width='${w}' role='img' aria-label='${rp?'Röd panda':'Tvättbjörn'}'>`;
- s+=`<defs><clipPath id='clt${id}'><path d='${cBodyPath}'/></clipPath></defs>`;
+ s+=`<defs><clipPath id='cltb${id}'><path d='${cBodyPath}'/></clipPath><clipPath id='clth${id}'><path d='${headPath}'/></clipPath></defs>`;
  if(bg&&typeof drawScene==='function')s+=drawScene((typeof S!=='undefined'&&S.scene)||'winter',id);
  s+=`<ellipse cx='120' cy='175' rx='54' ry='8' fill='${bg?'rgba(15,23,42,.22)':'rgba(35,64,59,.16)'}'/>`;
  s+=sBack;
@@ -56,26 +56,26 @@ function drawExtraAv(kind,w=240,mood=''){
   if(sk.id==='royal')s+=`<path d='M68 156 Q120 162 172 156 L172 164 Q120 170 68 164 Z' fill='#fff'/><circle cx='90' cy='161' r='1.8' fill='#222'/><circle cx='120' cy='162' r='1.8' fill='#222'/><circle cx='150' cy='161' r='1.8' fill='#222'/>`;
  }
 
- s+=`<g class='av-body'><path d='${cBodyPath}' fill='${F}'/>`;
- s+=`<path d='M68 128 C70 156 88 168 120 168 C152 168 170 156 172 128 C166 150 146 160 120 160 C94 160 74 150 68 128 Z' fill='${SH}' opacity='.55'/>`;
- if(rp)s+=`<ellipse cx='120' cy='143' rx='31' ry='22' fill='${DK}' opacity='.9'/><path d='M104 99 Q120 116 136 99 Q128 120 120 117 Q112 120 104 99 Z' fill='${CR}'/>`;
- else s+=`<ellipse cx='120' cy='141' rx='30' ry='21' fill='${CR}' opacity='.82'/>`;
- if(typeof drawCapyOutfit==='function')s+=drawCapyOutfit(sk,`clt${id}`);
+ s+=`<g class='av-body'><path d='${cBodyPath}' fill='${F}' stroke='${ED}' stroke-width='1.7'/>`;
+ s+=`<path d='M68 130 C70 156 88 169 120 169 C152 169 170 156 172 130 C166 150 146 160 120 160 C94 160 74 150 68 130 Z' fill='${SH}' opacity='.45'/>`;
+ if(rp)s+=`<ellipse cx='120' cy='144' rx='31' ry='22' fill='${DK}' opacity='.92'/><path d='M104 99 Q120 118 136 99 Q129 119 120 117 Q111 119 104 99 Z' fill='${CR}'/>`;
+ else s+=`<ellipse cx='120' cy='142' rx='30' ry='22' fill='${CR}' opacity='.9'/>`;
+ if(typeof drawCapyOutfit==='function')s+=drawCapyOutfit(sk,`cltb${id}`);
 
  if(sh&&typeof drawShoeSide==='function'){
   s+=drawShoeSide(sh,91,165,10,-1,1.02)+drawShoeSide(sh,149,165,10,1,1.02);
  }else{
-  s+=`<ellipse cx='88' cy='161' rx='13' ry='9.5' fill='${DK}'/><path d='M84 156 V163 M88 155 V163 M92 156 V163' stroke='#000' stroke-width='1.4' stroke-linecap='round' opacity='.42'/>`;
-  s+=`<ellipse cx='152' cy='161' rx='13' ry='9.5' fill='${DK}'/><path d='M148 156 V163 M152 155 V163 M156 156 V163' stroke='#000' stroke-width='1.4' stroke-linecap='round' opacity='.42'/>`;
+  s+=`<ellipse cx='90' cy='162' rx='13.5' ry='8.5' fill='${DK}'/><path d='M85 159 V165 M90 158 V165 M95 159 V165' stroke='#000' stroke-width='1.4' stroke-linecap='round' opacity='.28'/>`;
+  s+=`<ellipse cx='150' cy='162' rx='13.5' ry='8.5' fill='${DK}'/><path d='M145 159 V165 M150 158 V165 M155 159 V165' stroke='#000' stroke-width='1.4' stroke-linecap='round' opacity='.28'/>`;
  }
 
- s+=`<g ${happy?`transform='translate(0,-4) rotate(-10 88 124)'`:''}><path d='M82 114 Q74 128 84 139 Q94 146 104 141 Q109 136 105 129 Q98 123 92 114 Z' fill='${F}'/><path d='M82 114 Q74 128 84 139 Q93 145 103 141' fill='none' stroke='${SH}' stroke-width='2.1' stroke-linecap='round'/>${sSleeve(87,114,14,18,-28)}<path d='M95 130 Q105 128 107 135 Q107 142 98 143 Q92 142 93 135 Z' fill='${DK}'/></g>`;
+ s+=`<g ${happy?`transform='translate(0,-3) rotate(12 88 122)'`:''}><path d='M84 114 C69 117 65 129 73 137 C80 144 92 141 96 132 C100 124 95 114 84 114 Z' fill='${F}' stroke='${ED}' stroke-width='1.7'/>${sSleeve(85,114,13,16,30)}<ellipse cx='77' cy='131' rx='8.5' ry='7.5' fill='${DK}'/></g>`;
 
  if(hd&&typeof drawHeldItem==='function'){
   s+=drawHeldItem(hd,164,120,0.98,-20,0,happy);
-  s+=`<g ${happy?`transform='translate(0,-3) rotate(8 148 124)'`:''}><path d='M146 116 L160 120 Q166 122 164 129 Q162 135 154 134 L141 130 Z' fill='${F}'/>${sSleeve(144,117,12,13,-78)}<path d='M155 120 Q165 121 164 128 Q163 134 154 134 Q151 127 155 120 Z' fill='${DK}'/></g>`;
+  s+=`<g ${happy?`transform='translate(0,-3) rotate(-10 148 122)'`:''}><path d='M146 116 L160 120 Q166 122 164 129 Q162 135 154 134 L141 130 Z' fill='${F}' stroke='${ED}' stroke-width='1.7'/>${sSleeve(149,117,12,13,-68)}<ellipse cx='158' cy='127' rx='7.5' ry='7' fill='${DK}'/></g>`;
  }else{
-  s+=`<g ${happy?`transform='translate(0,-4) rotate(10 152 124)'`:''}><path d='M158 114 Q166 128 156 139 Q146 146 136 141 Q131 136 135 129 Q142 123 148 114 Z' fill='${F}'/><path d='M158 114 Q166 128 156 139 Q147 145 137 141' fill='none' stroke='${SH}' stroke-width='2.1' stroke-linecap='round'/>${sSleeve(153,114,14,18,28)}<path d='M145 130 Q135 128 133 135 Q133 142 142 143 Q148 142 147 135 Z' fill='${DK}'/></g>`;
+  s+=`<g ${happy?`transform='translate(0,-3) rotate(-12 152 122)'`:''}><path d='M156 114 C171 117 175 129 167 137 C160 144 148 141 144 132 C140 124 145 114 156 114 Z' fill='${F}' stroke='${ED}' stroke-width='1.7'/>${sSleeve(155,114,13,16,-30)}<ellipse cx='163' cy='131' rx='8.5' ry='7.5' fill='${DK}'/></g>`;
  }
  s+=`</g>`;
 
@@ -89,27 +89,31 @@ function drawExtraAv(kind,w=240,mood=''){
  s+=`<g class='av-head${think?' av-head-think':''}'>`;
  if(avo&&typeof drawAvocadoHoodBack==='function')s+=drawAvocadoHoodBack('C');
  if(rp){
-  s+=`<g class='av-ear-l'><path d='M78 58 Q62 32 70 25 Q80 20 102 44 Z' fill='${F}' stroke='${SH}' stroke-width='1.6' stroke-linejoin='round'/><path d='M81 55 Q70 36 74 31 Q81 28 96 44 Z' fill='${CR}'/></g><g class='av-ear-r'><path d='M162 58 Q178 32 170 25 Q160 20 138 44 Z' fill='${F}' stroke='${SH}' stroke-width='1.6' stroke-linejoin='round'/><path d='M159 55 Q170 36 166 31 Q159 28 144 44 Z' fill='${CR}'/></g>`;
-  s+=`<path d='M78 72 L67 76 L75 82 L70 88 L85 90 Z' fill='${CR}'/><path d='M162 72 L173 76 L165 82 L170 88 L155 90 Z' fill='${CR}'/><path d='${headPath}' fill='${F}'/><path d='M115 42 L118 37 L121 41 L124 37 L125 42' fill='${F}'/>`;
-  s+=`<ellipse cx='87' cy='81' rx='17' ry='12' fill='${CR}'/><ellipse cx='153' cy='81' rx='17' ry='12' fill='${CR}'/><ellipse cx='120' cy='82' rx='22' ry='14' fill='${CR}'/>`;
-  s+=`<path d='M94 97 Q120 104 146 97' stroke='${CRS}' stroke-width='2.2' fill='none' stroke-linecap='round' opacity='.8'/>`;
-  s+=`<path d='M90 72 Q96 81 96 93 Q89 89 84 78 Z' fill='${SH}' opacity='.88'/><path d='M150 72 Q144 81 144 93 Q151 89 156 78 Z' fill='${SH}' opacity='.88'/>`;
-  s+=`<ellipse cx='95' cy='53.5' rx='7.5' ry='4.3' transform='rotate(-10 95 53.5)' fill='${CR}'/><ellipse cx='145' cy='53.5' rx='7.5' ry='4.3' transform='rotate(10 145 53.5)' fill='${CR}'/>`;
-  s+=happy?`<path d='M88 68 Q94 60 100 68' stroke='${EYE}' stroke-width='2.7' fill='none' stroke-linecap='round'/><path d='M140 68 Q146 60 152 68' stroke='${EYE}' stroke-width='2.7' fill='none' stroke-linecap='round'/>`:`<g class='av-eye'><ellipse cx='94' cy='67' rx='5.8' ry='6.8' fill='${EYE}'/><circle cx='95.8' cy='64.5' r='2.2' fill='#fff'/><circle cx='93' cy='69' r='.9' fill='#fff'/><ellipse cx='146' cy='67' rx='5.8' ry='6.8' fill='${EYE}'/><circle cx='147.8' cy='64.5' r='2.2' fill='#fff'/><circle cx='145' cy='69' r='.9' fill='#fff'/></g>`;
-  s+=`<ellipse cx='83' cy='79' rx='6.2' ry='3.6' fill='#f59288' opacity='.72'/><ellipse cx='157' cy='79' rx='6.2' ry='3.6' fill='#f59288' opacity='.72'/>`;
+  s+=`<g class='av-ear-l'><ellipse cx='82' cy='45' rx='15.5' ry='14' transform='rotate(-26 82 45)' fill='${CR}' stroke='${ED}' stroke-width='1.6'/><ellipse cx='84.5' cy='48' rx='12' ry='11' transform='rotate(-26 84.5 48)' fill='${F}'/><ellipse cx='87' cy='50.5' rx='6.8' ry='6' transform='rotate(-26 87 50.5)' fill='#f7a599' opacity='.72'/></g>`;
+  s+=`<g class='av-ear-r'><ellipse cx='158' cy='45' rx='15.5' ry='14' transform='rotate(26 158 45)' fill='${CR}' stroke='${ED}' stroke-width='1.6'/><ellipse cx='155.5' cy='48' rx='12' ry='11' transform='rotate(26 155.5 48)' fill='${F}'/><ellipse cx='153' cy='50.5' rx='6.8' ry='6' transform='rotate(26 153 50.5)' fill='#f7a599' opacity='.72'/></g>`;
+  s+=`<path d='M114 43 Q120 35 126 43 Z' fill='${F}' stroke='${ED}' stroke-width='1.4'/>`;
+  s+=`<g clip-path='url(#clth${id})'><path d='${headPath}' fill='${F}'/><ellipse cx='120' cy='52' rx='26' ry='9' fill='#fa9f70' opacity='.35'/>`;
+  s+=`<ellipse cx='96' cy='84' rx='19' ry='13' fill='${CR}'/><ellipse cx='144' cy='84' rx='19' ry='13' fill='${CR}'/><ellipse cx='120' cy='84' rx='21' ry='15' fill='${CR}'/>`;
+  s+=`<path d='M95 97 Q120 103 145 97' stroke='${CRS}' stroke-width='2.2' fill='none' stroke-linecap='round' opacity='.85'/>`;
+  s+=`<ellipse cx='97' cy='53' rx='7.2' ry='4.2' transform='rotate(-8 97 53)' fill='${CR}'/><ellipse cx='143' cy='53' rx='7.2' ry='4.2' transform='rotate(8 143 53)' fill='${CR}'/></g>`;
+  s+=`<path d='${headPath}' fill='none' stroke='${ED}' stroke-width='1.8'/>`;
+  s+=happy?`<path d='M88 68 Q96 58 104 68' stroke='${EYE}' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M136 68 Q144 58 152 68' stroke='${EYE}' stroke-width='3' fill='none' stroke-linecap='round'/>`:`<g class='av-eye'><ellipse cx='96' cy='66.5' rx='7.6' ry='8.4' fill='${EYE}'/><circle cx='98.4' cy='63.5' r='3' fill='#fff'/><circle cx='94.5' cy='69.2' r='1.4' fill='#fff'/><ellipse cx='144' cy='66.5' rx='7.6' ry='8.4' fill='${EYE}'/><circle cx='146.4' cy='63.5' r='3' fill='#fff'/><circle cx='142.5' cy='69.2' r='1.4' fill='#fff'/></g>`;
+  s+=`<ellipse cx='85' cy='79' rx='6.8' ry='4.2' fill='#ff948a' opacity='.72'/><ellipse cx='155' cy='79' rx='6.8' ry='4.2' fill='#ff948a' opacity='.72'/>`;
  }else{
-  s+=`<g class='av-ear-l'><path d='M79 58 Q66 33 74 27 Q84 22 102 44 Z' fill='${DK}' stroke='#232830' stroke-width='1.5' stroke-linejoin='round'/><path d='M82 55 Q72 37 77 32 Q84 29 97 44 Z' fill='${CR}'/></g><g class='av-ear-r'><path d='M161 58 Q174 33 166 27 Q156 22 138 44 Z' fill='${DK}' stroke='#232830' stroke-width='1.5' stroke-linejoin='round'/><path d='M158 55 Q168 37 163 32 Q156 29 143 44 Z' fill='${CR}'/></g>`;
-  s+=`<path d='M78 70 L66 74 L74 80 L68 86 L84 90 Z' fill='${CR}'/><path d='M162 70 L174 74 L166 80 L172 86 L156 90 Z' fill='${CR}'/><path d='${headPath}' fill='${F}'/><path d='M115 42 L118 37 L121 41 L124 37 L125 42' fill='${F}'/><path d='M116 42 L120 68 L124 42 Z' fill='${DK}' opacity='.78'/>`;
-  s+=`<path d='M76 66 Q79 54 99 57 Q112 60 112 69 Q110 77 92 78 Q76 76 76 66 Z' fill='${DK}'/><path d='M164 66 Q161 54 141 57 Q128 60 128 69 Q130 77 148 78 Q164 76 164 66 Z' fill='${DK}'/>`;
-  s+=`<path d='M84 53.5 Q94 48.5 104 52.5' stroke='${CR}' stroke-width='3.6' fill='none' stroke-linecap='round'/><path d='M156 53.5 Q146 48.5 136 52.5' stroke='${CR}' stroke-width='3.6' fill='none' stroke-linecap='round'/>`;
-  s+=`<ellipse cx='87' cy='83' rx='14' ry='9.5' fill='${CR}'/><ellipse cx='153' cy='83' rx='14' ry='9.5' fill='${CR}'/><ellipse cx='120' cy='83' rx='21' ry='13' fill='${CR}'/>`;
-  s+=`<path d='M94 97 Q120 104 146 97' stroke='${CRS}' stroke-width='2.2' fill='none' stroke-linecap='round' opacity='.85'/>`;
-  s+=happy?`<path d='M87 69 Q94 60 101 69' stroke='#fff' stroke-width='2.9' fill='none' stroke-linecap='round'/><path d='M139 69 Q146 60 153 69' stroke='#fff' stroke-width='2.9' fill='none' stroke-linecap='round'/>`:`<g class='av-eye'><ellipse cx='94' cy='67' rx='6.8' ry='7.4' fill='#f8fafc'/><ellipse cx='94.5' cy='67' rx='5' ry='5.8' fill='${EYE}'/><circle cx='96.3' cy='64.5' r='2.1' fill='#fff'/><circle cx='93' cy='69' r='.9' fill='#fff'/><ellipse cx='146' cy='67' rx='6.8' ry='7.4' fill='#f8fafc'/><ellipse cx='145.5' cy='67' rx='5' ry='5.8' fill='${EYE}'/><circle cx='147.3' cy='64.5' r='2.1' fill='#fff'/><circle cx='144' cy='69' r='.9' fill='#fff'/></g>`;
-  s+=`<ellipse cx='84' cy='83' rx='5.8' ry='3.4' fill='#f59aa0' opacity='.7'/><ellipse cx='156' cy='83' rx='5.8' ry='3.4' fill='#f59aa0' opacity='.7'/>`;
+  s+=`<g class='av-ear-l'><path d='M78 58 C67 45 69 27 79 26 C89 25 100 35 104 48 Z' fill='${DK}' stroke='#3e4554' stroke-width='1.6' stroke-linejoin='round'/><path d='M81 55 C73 45 74 33 80 31 C87 30 95 37 98 47 Z' fill='${CR}'/><ellipse cx='86' cy='46' rx='6.2' ry='7.5' transform='rotate(-22 86 46)' fill='#f7b2be' opacity='.85'/></g>`;
+  s+=`<g class='av-ear-r'><path d='M162 58 C173 45 171 27 161 26 C151 25 140 35 136 48 Z' fill='${DK}' stroke='#3e4554' stroke-width='1.6' stroke-linejoin='round'/><path d='M159 55 C167 45 166 33 160 31 C153 30 145 37 142 47 Z' fill='${CR}'/><ellipse cx='154' cy='46' rx='6.2' ry='7.5' transform='rotate(22 154 46)' fill='#f7b2be' opacity='.85'/></g>`;
+  s+=`<path d='M114 43 Q120 35 126 43 Z' fill='${F}' stroke='${ED}' stroke-width='1.4'/>`;
+  s+=`<g clip-path='url(#clth${id})'><path d='${headPath}' fill='${F}'/><ellipse cx='120' cy='50' rx='24' ry='8' fill='#cfd6e3' opacity='.55'/>`;
+  s+=`<ellipse cx='96' cy='66' rx='19' ry='13.5' transform='rotate(-5 96 66)' fill='${DK}'/><ellipse cx='144' cy='66' rx='19' ry='13.5' transform='rotate(5 144 66)' fill='${DK}'/><rect x='108' y='62.5' width='24' height='10' rx='5' fill='${DK}'/>`;
+  s+=`<ellipse cx='92' cy='87' rx='18' ry='11.5' fill='${CR}'/><ellipse cx='148' cy='87' rx='18' ry='11.5' fill='${CR}'/><ellipse cx='120' cy='87' rx='20' ry='13.5' fill='${CR}'/>`;
+  s+=`<path d='M95 97 Q120 103 145 97' stroke='${CRS}' stroke-width='2.2' fill='none' stroke-linecap='round' opacity='.85'/></g>`;
+  s+=`<path d='${headPath}' fill='none' stroke='${ED}' stroke-width='1.8'/>`;
+  s+=happy?`<path d='M88 67 Q96 57.5 104 67' stroke='#fff' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M136 67 Q144 57.5 152 67' stroke='#fff' stroke-width='3' fill='none' stroke-linecap='round'/>`:`<g class='av-eye'><ellipse cx='96' cy='65.5' rx='8.2' ry='8.6' fill='#fffdf9'/><ellipse cx='96' cy='65.5' rx='6.4' ry='7.4' fill='${EYE}'/><circle cx='98' cy='62.5' r='2.8' fill='#fff'/><circle cx='94.2' cy='68.4' r='1.3' fill='#fff'/><ellipse cx='144' cy='65.5' rx='8.2' ry='8.6' fill='#fffdf9'/><ellipse cx='144' cy='65.5' rx='6.4' ry='7.4' fill='${EYE}'/><circle cx='146' cy='62.5' r='2.8' fill='#fff'/><circle cx='142.2' cy='68.4' r='1.3' fill='#fff'/></g>`;
+  s+=`<ellipse cx='85' cy='81' rx='6.6' ry='4' fill='#ff9aae' opacity='.78'/><ellipse cx='155' cy='81' rx='6.6' ry='4' fill='#ff9aae' opacity='.78'/>`;
  }
- s+=`<path d='M114 73.5 Q120 71.5 126 73.5 Q125 79 120 80 Q115 79 114 73.5 Z' fill='${EYE}'/><circle cx='118.2' cy='74.8' r='1.3' fill='#fff' opacity='.7'/>`;
- s+=`<path d='M120 80 V84 M112 83.5 Q116 88.5 120 84 Q124 88.5 128 83.5' stroke='${EYE}' stroke-width='2.1' fill='none' stroke-linecap='round'/>`;
- if(happy)s+=`<path d='M116.5 86 Q120 92 123.5 86 Z' fill='#f47280'/>`;
+ s+=`<ellipse cx='120' cy='74.8' rx='4.4' ry='3.1' fill='${EYE}'/><ellipse cx='118.6' cy='73.8' rx='1.5' ry='.9' fill='#fff' opacity='.68'/>`;
+ s+=`<path d='M120 77.8 V80.6 M113.5 80.6 Q116.8 84 120 80.6 Q123.2 84 126.5 80.6' stroke='${EYE}' stroke-width='2' fill='none' stroke-linecap='round'/>`;
+ if(happy)s+=`<path d='M116.8 82 Q120 87.5 123.2 82 Z' fill='#ff8496'/>`;
  if(avo&&typeof drawAvocadoHoodFront==='function')s+=drawAvocadoHoodFront('C');
  if(typeof drawHeadAcc==='function')s+=drawHeadAcc(ac,'C');
  if(typeof drawHat==='function')s+=drawHat(ha,120,42,'C');
